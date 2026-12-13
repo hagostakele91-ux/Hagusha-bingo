@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Habesha Telebirr Bingo • 20 ETB Room</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #07111e;
+      --surface: #0f1d31;
+      --surface-2: #162842;
+      --surface-3: #1e3556;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f7fc;
+      --muted: #93a7c2;
+      --telebirr: #00a859;
+      --telebirr-dark: #007d42;
+      --gold: #f5b727;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --win: #22c55e;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #122846 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 29, 49, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--telebirr), #16a34a);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 168, 89, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand .sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pill-20 {
+      background: rgba(245, 183, 39, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 183, 39, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .balance-chip {
+      background: var(--surface-2);
+      border: 1px solid rgba(0, 168, 89, 0.4);
+      border-radius: 12px;
+      padding: 6px 10px;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .balance-chip .lbl {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .balance-chip .amt {
+      font-size: 14px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--surface-3), var(--surface-2));
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .room-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+    }
+
+    .stat-box .k {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-box .v {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .v.gold { color: var(--gold); }
+    .v.green { color: #4ade80; }
+    .v.sky { color: var(--accent); }
+
+    /* Card Picker Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .mini-card.selected {
+      border-color: var(--telebirr);
+      background: rgba(0, 168, 89, 0.1);
+      box-shadow: 0 0 0 2px rgba(0, 168, 89, 0.25);
+    }
+
+    .mini-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .mini-card.selected .mini-card-head {
+      color: #4ade80;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .mini-cell {
+      background: var(--surface);
+      border-radius: 4px;
+      padding: 4px 0;
+      color: var(--text);
+    }
+
+    .mini-cell.free {
+      background: rgba(245, 183, 39, 0.2);
+      color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-telebirr {
+      background: linear-gradient(135deg, var(--telebirr), var(--telebirr-dark));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 168, 89, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-bingo {
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #09111d;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 24px rgba(245, 183, 39, 0.35);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Live Caller & Board */
+    .caller-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .ball {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #ffffff, var(--accent) 45%, #0369a1 100%);
+      color: #061322;
+      font-weight: 900;
+      font-size: 17px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .ball span.letter {
+      font-size: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .recent-balls {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-ball {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .bingo-header {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .bingo-letter {
+      text-align: center;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 6px 0;
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+
+    .bingo-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+
+    .cell.called-unmarked {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .cell.daubed {
+      background: linear-gradient(135deg, var(--telebirr), #15803d);
+      color: #fff;
+      border-color: #4ade80;
+    }
+
+    .cell.free-cell {
+      background: rgba(245, 183, 39, 0.22);
+      color: var(--gold);
+      border-color: rgba(245, 183, 39, 0.5);
+      font-size: 11px;
+    }
+
+    .cell.win-cell {
+      background: linear-gradient(135deg, var(--gold), #f59e0b) !important;
+      color: #09111d !important;
+      border-color: #fff !important;
+    }
+
+    /* Toggle & Inputs */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--telebirr);
+    }
+
+    .quick-amts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--telebirr);
+      background: rgba(0, 168, 89, 0.18);
+      color: #4ade80;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .tx-item .meta { color: var(--muted); font-size: 11px; }
+    .tx-item .plus { color: #4ade80; font-weight: 800; }
+    .tx-item .minus { color: #fca5a5; font-weight: 800; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #0b192c;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+      display: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .guide-step {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .guide-step strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">B</div>
+        <div>
+          <h1 id="playerGreeting">Telebirr Bingo</h1>
+          <div class="sub">
+            <span class="pill-20">20 ETB ENTRY</span>
+            <span id="connStatus">Telegram Mini App</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="balance-chip" onclick="switchTab('wallet')" title="Open Telebirr Wallet">
+          <div class="lbl">Balance</div>
+          <div class="amt" id="walletBalance">100.00 ETB</div>
+        </div>
+        <button class="icon-btn" id="soundToggle" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-lobby" onclick="switchTab('lobby')">20 ETB Room</button>
+      <button class="tab-btn" id="tab-wallet" onclick="switchTab('wallet')">Telebirr</button>
+      <button class="tab-btn" id="tab-setup" onclick="switchTab('setup')">Bot Setup</button>
+    </div>
+
+    <!-- TAB 1: 20 ETB ROOM & GAMEPLAY -->
+    <div id="view-lobby">
+      <div class="card">
+        <div class="room-banner">
+          <div class="stat-box">
+            <div class="k">Players</div>
+            <div class="v sky" id="playerCount">8</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Total Pot</div>
+            <div class="v gold" id="totalPot">160 ETB</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Winner Prize (80%)</div>
+            <div class="v green" id="prizePool">128 ETB</div>
+          </div>
+        </div>
+
+        <!-- Pre-Game Card Selection -->
+        <div id="preGamePanel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; font-weight:700;">Pick a 5×5 Card (20 ETB)</span>
+            <button class="chip" onclick="generateCandidateCards()">↻ Shuffle Cards</button>
+          </div>
+          <div class="cards-grid" id="candidateCards"></div>
+          <div class="row-2">
+            <button class="btn btn-secondary" onclick="switchTab('wallet')">+ Top Up Telebirr</button>
+            <button class="btn btn-telebirr" id="joinBtn" onclick="joinRound()">Pay 20 ETB & Play</button>
+          </div>
+        </div>
+
+        <!-- Active Round Gameplay -->
+        <div id="activeGamePanel" class="hidden">
+          <div class="caller-box">
+            <div class="ball" id="currentBall">
+              <span class="letter">--</span>
+              <span>--</span>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+                <span id="roundStatusText">Drawing every 3s...</span>
+                <span id="drawCounter">0/75</span>
+              </div>
+              <div class="recent-balls" id="recentBalls"></div>
+            </div>
+          </div>
+
+          <div class="bingo-header">
+            <div class="bingo-letter">B</div>
+            <div class="bingo-letter">I</div>
+            <div class="bingo-letter">N</div>
+            <div class="bingo-letter">G</div>
+            <div class="bingo-letter">O</div>
+          </div>
+          <div class="bingo-board" id="bingoBoard"></div>
+
+          <div class="toggle-row">
+            <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+              <input type="checkbox" id="autoDaubToggle" checked />
+              <span>Auto-daub called numbers</span>
+            </label>
+            <span id="rivalStatus" style="font-size:12px; color:var(--gold);">Rivals: 7 active</span>
+          </div>
+
+          <div class="row-2">
+            <button class="btn btn-secondary" onclick="forfeitRound()">Leave Round</button>
+            <button class="btn btn-bingo" id="claimBingoBtn" onclick="claimBingo()">BINGO! Claim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TELEBIRR WALLET -->
+    <div id="view-wallet" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 4px; font-size:16px;">Telebirr Cashier (ETB)</h3>
+        <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">
+          Demo wallet ready for UI testing. Connect Chapa or Telebirr Merchant API on your backend for real ETB settlement.
+        </p>
+
+        <div class="field">
+          <label>Telebirr Phone Number (09... or 07...)</label>
+          <input class="input" id="telebirrPhone" type="tel" placeholder="0911223344" value="0911223344" />
+        </div>
+
+        <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:5px; font-weight:600;">
+          Quick Amount (ETB)
+        </label>
+        <div class="quick-amts">
+          <button class="chip" onclick="setAmount(20, this)">20</button>
+          <button class="chip active" onclick="setAmount(50, this)">50</button>
+          <button class="chip" onclick="setAmount(100, this)">100</button>
+          <button class="chip" onclick="setAmount(200, this)">200</button>
+        </div>
+
+        <div class="field">
+          <label>Amount (ETB)</label>
+          <input class="input" id="txAmount" type="number" min="20" step="10" value="50" />
+        </div>
+
+        <div class="row-2">
+          <button class="btn btn-telebirr" onclick="depositTelebirr()">Deposit via Telebirr</button>
+          <button class="btn btn-secondary" onclick="withdrawTelebirr()">Withdraw to Telebirr</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="margin:0 0 10px; font-size:14px;">Recent Transactions</h4>
+        <div id="txList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: BOT & PAYMENT INTEGRATION GUIDE -->
+    <div id="view-setup" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">Connect to Telegram & Real Payments</h3>
+        <div class="guide-step">
+          <strong>1. Host this file over HTTPS:</strong> Deploy <code>index.html</code> to Netlify, Vercel, or your VPS with SSL so Telegram can load it as a Mini App.
+        </div>
+        <div class="guide-step">
+          <strong>2. Create Bot with @BotFather:</strong> Run <code>/newbot</code>, then run <code>/newapp</code> and paste your HTTPS URL as the Web App URL.
+        </div>
+        <div class="guide-step">
+          <strong>3. Real 20 ETB Collection:</strong> Integrate a backend (Node.js / Python) with <strong>Chapa</strong> or <strong>Telebirr Merchant</strong> webhook callbacks to credit verified deposits and lock 20 ETB per entry.
+        </div>
+        <div class="guide-step">
+          <strong>4. Shared Multiplayer Room:</strong> Use WebSockets (Socket.io) on your server so all connected Telegram users share the exact same drawn balls and winner verification.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ENTRY_FEE = 20;
+    const COMMISSION_RATE = 0.20;
+
+    const state = {
+      balance: 100,
+      players: 8,
+      candidateCards: [],
+      selectedCardIdx: 0,
+      inRound: false,
+      board: [],
+      daubed: Array.from({ length: 5 }, () => Array(5).fill(false)),
+      drawnNumbers: [],
+      drawTimer: null,
+      rivalTimer: null,
+      rivalProgress: 0,
+      soundEnabled: true,
+      transactions: [
+        { id: "TX-1001", type: "deposit", amount: 100, phone: "0911223344", time: "Initial Demo Credit" }
+      ]
+    };
+
+    // Initialize Telegram WebApp SDK if available
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user && user.first_name) {
+        document.getElementById("playerGreeting").textContent = `${user.first_name}'s Bingo`;
+        document.getElementById("connStatus").textContent = `ID: ${user.id}`;
+      }
+    }
+
+    // Web Audio API simple sound effect generator
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.12, type = "sine") {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById("soundToggle").textContent = state.soundEnabled ? "🔊" : "🔇";
+      showToast(state.soundEnabled ? "Sound enabled" : "Sound muted");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function switchTab(tab) {
+      ["lobby", "wallet", "setup"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+      });
+      if (tab === "wallet") renderTransactions();
+    }
+
+    function getLetterForNumber(n) {
+      if (n <= 15) return "B";
+      if (n <= 30) return "I";
+      if (n <= 45) return "N";
+      if (n <= 60) return "G";
+      return "O";
+    }
+
+    function sampleRange(min, max, count) {
+      const pool = [];
+      for (let i = min; i <= max; i++) pool.push(i);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, count);
+    }
+
+    // Build column-major 5x5 grid: columns B(1-15), I(16-30), N(31-45), G(46-60), O(61-75)
+    function createBingoCard() {
+      const cols = [
+        sampleRange(1, 15, 5),
+        sampleRange(16, 30, 5),
+        sampleRange(31, 45, 5),
+        sampleRange(46, 60, 5),
+        sampleRange(61, 75, 5)
+      ];
+      const grid = Array.from({ length: 5 }, (_, r) =>
+        Array.from({ length: 5 }, (_, c) => (r === 2 && c === 2 ? "FREE" : cols[c][r]))
+      );
+      return grid;
+    }
+
+    function generateCandidateCards() {
+      if (state.inRound) return;
+      state.candidateCards = Array.from({ length: 4 }, () => createBingoCard());
+      state.selectedCardIdx = 0;
+      renderCandidateCards();
+    }
+
+    function renderCandidateCards() {
+      const wrap = document.getElementById("candidateCards");
+      wrap.innerHTML = "";
+      state.candidateCards.forEach((grid, idx) => {
+        const div = document.createElement("div");
+        div.className = `mini-card ${idx === state.selectedCardIdx ? "selected" : ""}`;
+        div.onclick = () => {
+          state.selectedCardIdx = idx;
+          playTone(440, 0.07);
+          renderCandidateCards();
+        };
+
+        let cellsHtml = "";
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const val = grid[r][c];
+            const isFree = val === "FREE";
+            cellsHtml += `<div class="mini-cell ${isFree ? "free" : ""}">${isFree ? "★" : val}</div>`;
+          }
+        }
+
+        div.innerHTML = `
+          <div class="mini-card-head">
+            <span>Card #${idx + 1}</span>
+            <span>${idx === state.selectedCardIdx ? "Selected" : "Tap"}</span>
+          </div>
+          <div class="mini-grid">${cellsHtml}</div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function updateRoomStats() {
+      const pot = state.players * ENTRY_FEE;
+      const prize = pot * (1 - COMMISSION_RATE);
+      document.getElementById("playerCount").textContent = state.players;
+      document.getElementById("totalPot").textContent = `${pot} ETB`;
+      document.getElementById("prizePool").textContent = `${prize.toFixed(0)} ETB`;
+      document.getElementById("walletBalance").textContent = `${state.balance.toFixed(2)} ETB`;
+    }
+
+    function joinRound() {
+      if (state.balance < ENTRY_FEE) {
+        showToast("Insufficient balance! Deposit 20+ ETB via Telebirr.");
+        switchTab("wallet");
+        return;
+      }
+
+      state.balance -= ENTRY_FEE;
+      state.players += 1;
+      state.inRound = true;
+      state.drawnNumbers = [];
+      state.rivalProgress = 0;
+      state.board = state.candidateCards[state.selectedCardIdx].map(row => [...row]);
+      state.daubed = Array.from({ length: 5 }, (_, r) =>
+        Array.from({ length: 5 }, (_, c) => r === 2 && c === 2)
+      );
+
+      state.transactions.unshift({
+        id: "TX-" + Math.floor(1000 + Math.random() * 9000),
+        type: "entry",
+        amount: ENTRY_FEE,
+        phone: document.getElementById("telebirrPhone").value || "Telebirr",
+        time: "20 ETB Room Entry"
+      });
+
+      updateRoomStats();
+      playTone(620, 0.14);
+      showToast("Paid 20 ETB! Round started.");
+
+      document.getElementById("preGamePanel").classList.add("hidden");
+      document.getElementById("activeGamePanel").classList.remove("hidden");
+      document.getElementById("currentBall").innerHTML = `<span class="letter">GO</span><span>--</span>`;
+      document.getElementById("recentBalls").innerHTML = "";
+      document.getElementById("drawCounter").textContent = `0/75`;
+      document.getElementById("rivalStatus").textContent = `Rivals: ${state.players - 1} active`;
+
+      renderBoard();
+      startDrawing();
+    }
+
+    function renderBoard(winCells = []) {
+      const boardEl = document.getElementById("bingoBoard");
+      boardEl.innerHTML = "";
+      const winSet = new Set(winCells.map(([r, c]) => `${r},${c}`));
+
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          const val = state.board[r][c];
+          const isFree = val === "FREE";
+          const isDaubed = state.daubed[r][c];
+          const isCalled = !isFree && state.drawnNumbers.includes(val);
+          const isWin = winSet.has(`${r},${c}`);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell" +
+            (isFree ? " free-cell" : "") +
+            (isDaubed ? " daubed" : "") +
+            (!isDaubed && isCalled ? " called-unmarked" : "") +
+            (isWin ? " win-cell" : "");
+          btn.textContent = isFree ? "FREE" : val;
+          btn.onclick = () => toggleCell(r, c);
+          boardEl.appendChild(btn);
+        }
+      }
+    }
+
+    function toggleCell(r, c) {
+      if (!state.inRound) return;
+      const val = state.board[r][c];
+      if (val === "FREE") return;
+
+      if (!state.daubed[r][c] && !state.drawnNumbers.includes(val)) {
+        showToast(`${val} has not been called yet!`);
+        playTone(220, 0.12, "sawtooth");
+        return;
+      }
+
+      state.daubed[r][c] = !state.daubed[r][c];
+      playTone(state.daubed[r][c] ? 540 : 360, 0.08);
+      renderBoard();
+    }
+
+    function startDrawing() {
+      stopTimers();
+      const pool = Array.from({ length: 75 }, (_, i) => i + 1);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      let idx = 0;
+      state.drawTimer = setInterval(() => {
+        if (!state.inRound || idx >= pool.length) {
+          stopTimers();
+          return;
+        }
+
+        const num = pool[idx++];
+        const letter = getLetterForNumber(num);
+        state.drawnNumbers.push(num);
+
+        document.getElementById("currentBall").innerHTML =
+          `<span class="letter">${letter}</span><span>${num}</span>`;
+        document.getElementById("drawCounter").textContent = `${state.drawnNumbers.length}/75`;
+
+        const recentEl = document.getElementById("recentBalls");
+        const last5 = state.drawnNumbers.slice(-5).reverse();
+        recentEl.innerHTML = last5
+          .map(n => `<span class="mini-ball">${getLetterForNumber(n)}-${n}</span>`)
+          .join("");
+
+        playTone(480 + (num % 15) * 18, 0.11);
+
+        // Auto-daub if enabled
+        if (document.getElementById("autoDaubToggle").checked) {
+          for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 5; c++) {
+              if (state.board[r][c] === num) {
+                state.daubed[r][c] = true;
+              }
+            }
+          }
+        }
+
+        renderBoard();
+
+        // Simulate rival progress after 12+ draws
+        if (state.drawnNumbers.length >= 12) {
+          state.rivalProgress += Math.random();
+          if (state.rivalProgress > 11.5) {
+            finishRound(false, "Another player hit BINGO first!");
+          }
